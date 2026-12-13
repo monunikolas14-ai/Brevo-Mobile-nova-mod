@@ -1,0 +1,74 @@
+!!! OUTDATED – kept for history. The launcher now uses the HTTPS API (see ENDLESS_API_MIGRATION.md).
+!!! Direct MySQL mode only exists in DEBUG builds, configured in endless-db.properties (never in EndlessConfig.kt).
+!!! The password that used to be written below was removed: it was shipped in APKs, so CHANGE IT on the server.
+
+ENRP / ENDLESS MOBILE - DIRECT MYSQL MODE (temporary, for testing)
+===================================================================
+
+The launcher now logs in through MySQL directly - no web API needed.
+This is the setup that fixes the "This character belongs to an ENDLESS account.
+Start the game from the ENDLESS launcher" kick: the launcher writes the auto-login
+window (endless_characters.launch_until) straight into your database.
+
+WHAT CHANGED
+------------
+- app/src/main/java/com/enrp/launcher/endless/EndlessDirectDb.kt   (NEW - JDBC MySQL layer)
+- app/src/main/java/com/enrp/launcher/endless/EndlessConfig.kt     (USE_DIRECT_DB + DB_* settings)
+- app/src/main/java/com/enrp/launcher/endless/EndlessApi.kt        (routes to DB when the flag is on)
+- app/build.gradle                                                 (re-added the MySQL driver)
+
+Your database was filled in (EndlessConfig.kt) – NO LONGER, see above:
+  DB_HOST = bore.pub                (bore TCP tunnel to your MySQL - port changes when bore restarts)
+  DB_PORT = 4503
+  DB_NAME = crmp
+  DB_USER = crmp
+  DB_PASS = <removed – rotate it>
+  USE_DIRECT_DB = true
+Game server (EndlessConfig.SERVERS): 185.207.8.45 : 25130  (altare Bangkok sandbox, server.cfg "port 25130", UDP)
+
+!! IMPORTANT - GAME SERVER TUNNEL !!
+SA-MP uses UDP. A trycloudflare.com quick tunnel forwards only HTTP/TCP, so players CANNOT join
+through it. Create a playit.gg tunnel of type "UDP" (or "TCP+UDP") for local port 7777 and put
+that address + port into EndlessConfig.SERVERS. Quick tunnels also get a NEW random name every
+time cloudflared restarts.
+
+The MySQL user must be allowed to log in from other machines: in MySQL run
+  CREATE USER 'crmp'@'%' IDENTIFIED BY '<password>';  GRANT ALL ON crmp.* TO 'crmp'@'%';
+(or edit bind-address = 0.0.0.0 in my.ini / my.cnf if MySQL only listens on 127.0.0.1).
+
+YOU MUST DO
+-----------
+1) Allow remote MySQL in your hosting / DB panel: enable "Remote MySQL" and add host
+   '%' for this user. Without this, a phone cannot reach the database. If the host does
+   not allow remote MySQL at all, direct mode cannot work - use the web API instead.
+
+2) Build the APK in Android Studio:  Build > Build APK(s)
+   (or:  gradlew assembleVer_releaseRelease).
+   Install it over the old app - same signing key, no uninstall needed.
+
+FAST BUILDS
+-----------
+By default the project now builds only ONE CPU architecture (arm64-v8a) + parallel/cached
+Gradle, so native compile time is roughly halved. That is all a modern phone needs.
+- If the APK will not install on an old 32-bit phone, build both ABIs with:  -PallAbi
+- For the Google Play release (needs 32-bit + 64-bit):
+      gradlew assembleVer_releaseRelease -PallAbi
+
+IN GAME
+-------
+Open the app -> sign in with EMAIL (register once; direct-mode accounts live in
+endless_users, separate from anything your old API made) -> create / pick character ->
+spawn. The launcher tables are created automatically on first connect (no need to import
+endless_schema.sql).
+
+IF STILL KICKED AFTER THIS
+--------------------------
+It is the gamemode's same-IP check. On mobile data your web IP and SA-MP connect IP differ
+(CGNAT), so launch_ip will not match. In force.pwn Endless_OnLaunchCheck, compare only
+name + launch_until and drop the IP comparison (see ENRP_CHANGES.md).
+
+BEFORE A PUBLIC RELEASE
+-----------------------
+- Set USE_DIRECT_DB = false (use the web API) - the DB login is inside the APK.
+- Change the DB password (the current one ships in every direct-mode APK).
+- Note: direct mode and the API hash passwords differently, so pick one mode per account.

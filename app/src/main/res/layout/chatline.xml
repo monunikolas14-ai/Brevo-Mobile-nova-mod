@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ENDLESS: one chat message. Boxed or plain style is set in Chat.java -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/chat_line_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/chat_line_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/grx_chat_line_box"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/chat_line_accent"
+            android:layout_width="2.5dp"
+            android:layout_height="match_parent"
+            android:background="@color/white" />
+
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/visby_round_cf_extra_bold"
+            android:includeFontPadding="true"
+            android:paddingStart="@dimen/_4sdp"
+            android:paddingTop="@dimen/_1sdp"
+            android:paddingEnd="@dimen/_4sdp"
+            android:paddingBottom="@dimen/_1sdp"
+            android:shadowColor="@color/black"
+            android:shadowRadius="3"
+            android:text="@string/egor_plakapenka_194_kdkd"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_8sdp" />
+    </LinearLayout>
+</LinearLayout>

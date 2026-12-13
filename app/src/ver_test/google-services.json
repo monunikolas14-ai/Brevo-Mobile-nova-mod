@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "765265792840",
+    "project_id": "endless-ec23a",
+    "storage_bucket": "endless-ec23a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:765265792840:android:4d4362877aa792fceaad7d",
+        "android_client_info": {
+          "package_name": "com.brevo.mobile.rp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3DAe40dLPunUSlfF-9WoFoI1yhOt1g9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E0620">
+
+    <FrameLayout
+        android:id="@+id/bg_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#592A1050"/>
+
+    <!-- ================= CHARACTER SELECTION ================= -->
+    <LinearLayout
+        android:id="@+id/select_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:background="#40140A26"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_24sdp"
+            android:paddingEnd="@dimen/_24sdp">
+            <ImageButton android:id="@+id/select_back" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp" android:background="@drawable/endless_circle_outline" android:contentDescription="Back" android:padding="@dimen/_5sdp" android:scaleType="fitCenter" android:src="@drawable/endless_ic_back"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_24sdp" android:layout_weight="1" android:fontFamily="@font/montserrat_bold" android:text="SELECT CHARACTER" android:textColor="#FFFFFF" android:textSize="@dimen/_15sdp"/>
+            <TextView android:id="@+id/select_server" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/montserrat_bold" android:textColor="#F6C928" android:textSize="@dimen/_10sdp"/>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout
+                android:id="@+id/slots"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_30sdp"
+                android:paddingEnd="@dimen/_30sdp"/>
+            <ProgressBar
+                android:id="@+id/select_progress"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="center"
+                android:indeterminateTint="#E9D5FF"
+                android:visibility="gone"/>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ================= CHARACTER CREATION ================= -->
+    <FrameLayout
+        android:id="@+id/create_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_44sdp">
+            <ImageButton android:id="@+id/create_back" android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp" android:background="@drawable/endless_circle_outline" android:contentDescription="Back" android:padding="@dimen/_5sdp" android:scaleType="fitCenter" android:src="@drawable/endless_ic_back"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_24sdp" android:fontFamily="@font/montserrat_bold" android:text="CREATE CHARACTER" android:textColor="#FFFFFF" android:textSize="@dimen/_15sdp"/>
+        </LinearLayout>
+
+        <!-- gender -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical|start"
+            android:layout_marginStart="@dimen/_44sdp"
+            android:orientation="vertical">
+            <ImageButton android:id="@+id/sex_male" android:layout_width="@dimen/_44sdp" android:layout_height="@dimen/_44sdp" android:background="@drawable/endless_circle_selected" android:contentDescription="Male" android:padding="@dimen/_11sdp" android:scaleType="fitCenter" android:src="@drawable/endless_ic_male"/>
+            <ImageButton android:id="@+id/sex_female" android:layout_width="@dimen/_44sdp" android:layout_height="@dimen/_44sdp" android:layout_marginTop="@dimen/_10sdp" android:background="@drawable/endless_circle_dim" android:contentDescription="Female" android:padding="@dimen/_11sdp" android:scaleType="fitCenter" android:src="@drawable/endless_ic_female"/>
+        </LinearLayout>
+
+        <!-- skin preview -->
+        <View
+            android:layout_width="@dimen/_170sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="@dimen/_150sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:background="@drawable/endless_platform_glow"/>
+        <ImageView
+            android:id="@+id/create_skin"
+            android:layout_width="@dimen/_170sdp"
+            android:layout_height="match_parent"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="@dimen/_150sdp"
+            android:layout_marginTop="@dimen/_44sdp"
+            android:layout_marginBottom="@dimen/_14sdp"
+            android:contentDescription="Character skin"
+            android:scaleType="fitEnd"
+            android:src="@drawable/endless_silhouette"/>
+        <ImageButton android:id="@+id/skin_prev" android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp" android:layout_gravity="bottom" android:layout_marginStart="@dimen/_120sdp" android:layout_marginBottom="@dimen/_24sdp" android:background="@drawable/endless_circle_dim" android:contentDescription="Previous skin" android:padding="@dimen/_7sdp" android:rotation="180" android:scaleType="fitCenter" android:src="@drawable/endless_ic_arrow_right"/>
+        <ImageButton android:id="@+id/skin_next" android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp" android:layout_gravity="bottom" android:layout_marginStart="@dimen/_330sdp" android:layout_marginBottom="@dimen/_24sdp" android:background="@drawable/endless_circle_dim" android:contentDescription="Next skin" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/endless_ic_arrow_right"/>
+        <TextView android:id="@+id/skin_counter" android:layout_width="@dimen/_170sdp" android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_marginStart="@dimen/_150sdp" android:layout_marginBottom="@dimen/_2sdp" android:fontFamily="@font/montserrat_medium" android:gravity="center" android:textColor="#B3FFFFFF" android:textSize="@dimen/_8sdp"/>
+
+        <!-- name panel -->
+        <LinearLayout
+            android:layout_width="@dimen/_215sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="@dimen/_14sdp"
+            android:background="#4D3B2560"
+            android:orientation="vertical"
+            android:padding="@dimen/_14sdp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/montserrat_medium" android:labelFor="@+id/name_input" android:text="CHARACTER NAME" android:textColor="#E6FFFFFF" android:textSize="@dimen/_10sdp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:gravity="center_vertical" android:orientation="horizontal">
+                <EditText
+                    android:id="@+id/name_input"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_34sdp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:gravity="center"
+                    android:hint="Name_Surname"
+                    android:imeOptions="flagNoExtractUi|actionDone"
+                    android:inputType="textNoSuggestions"
+                    android:maxLength="20"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#80FFFFFF"
+                    android:textSize="@dimen/_14sdp"/>
+                <ImageButton android:id="@+id/name_random" android:layout_width="@dimen/_28sdp" android:layout_height="@dimen/_28sdp" android:background="@drawable/endless_circle_outline" android:contentDescription="Random name" android:padding="@dimen/_6sdp" android:scaleType="fitCenter" android:src="@drawable/endless_ic_shuffle"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="@dimen/_4sdp" android:background="#80FFFFFF"/>
+            <TextView android:id="@+id/rules_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:fontFamily="@font/montserrat_medium" android:textColor="#CCFFFFFF" android:textColorLink="#E6FFFFFF" android:textSize="@dimen/_10sdp"/>
+            <TextView android:id="@+id/create_error" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:fontFamily="@font/montserrat_medium" android:textColor="#FF8A80" android:textSize="@dimen/_9sdp" android:visibility="gone"/>
+        </LinearLayout>
+        <TextView
+            android:id="@+id/create_select"
+            android:layout_width="@dimen/_116sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/_24sdp"
+            android:layout_marginBottom="@dimen/_24sdp"
+            android:background="@drawable/endless_btn_yellow"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="center"
+            android:text="Select"
+            android:textColor="#1A1A1A"
+            android:textSize="@dimen/_12sdp"/>
+    </FrameLayout>
+</FrameLayout>

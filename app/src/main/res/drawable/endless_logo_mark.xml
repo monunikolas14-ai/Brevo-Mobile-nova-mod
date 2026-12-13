@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <!-- Original BREVO "N" mark: open ring + three bars, slanted cut -->
+    <path android:fillType="evenOdd" android:fillColor="#FFFFFF" android:pathData="M48,4A44,44 0,1 1,47.99,4zM48,15A33,33 0,1 0,48.01,15z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M30,28h10l16,26V28h10v40H56L40,42v26H30z"/>
+</vector>

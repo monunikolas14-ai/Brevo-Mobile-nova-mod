@@ -1,0 +1,1398 @@
+{
+ "version": "2.0",
+ "subtitle": "Official BREVO Roleplay Regulations — BREVO Studio",
+ "notice": "Read these rules before you start playing. By joining BREVO MOBILE RP you agree to them.\n\n• Not knowing the rules does not free you from punishment.\n• Admins may punish behaviour that harms the game even if it is not listed here.\n• Punishments can be combined and grow for repeated violations.\n• Saw a rule breaker? Tap REPORT – admins answer you in the launcher.",
+ "sections": [
+  {
+   "title": "General Rules Of The Game",
+   "rules": [
+    {
+     "title": "Respect Towards Players",
+     "text": "Every player must maintain respectful behavior towards other players. Harassment, discrimination, threats, and intentional provocation are prohibited.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Second Offense",
+       "what": "30-60 Minutes Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Third Offense",
+       "what": "1-3 Days Ban",
+       "type": "ban"
+      },
+      {
+       "when": "Severe Cases",
+       "what": "7-30 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Cheating and Unauthorized Modifications",
+     "text": "Using hacks, cheats, injectors, scripts, modified clients, or any unauthorized software to gain an unfair advantage is strictly prohibited.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "30 Days Ban",
+       "type": "ban"
+      },
+      {
+       "when": "Repeated / Selling Cheats",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Bug Abuse",
+     "text": "Knowingly using game or server bugs for profit or advantage is forbidden. Report bugs to the administration instead.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Second Offense",
+       "what": "3-7 Days Ban",
+       "type": "ban"
+      },
+      {
+       "when": "Money / Item Duplication",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Real Money Trading",
+     "text": "Buying, selling or trading accounts, in-game money, items or property for real money or other games is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Permanent Ban + Wipe",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Advertising",
+     "text": "Advertising other servers, projects, websites or social media without permission is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Repeated",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Impersonating Staff",
+     "text": "Pretending to be an administrator, moderator or developer of the server is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "3-7 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Multi-Accounting",
+     "text": "Using several accounts to transfer money or items to yourself, or to avoid a punishment, is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "7 Days Ban + Wipe",
+       "type": "ban"
+      },
+      {
+       "when": "Ban Evasion",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Following Staff Instructions",
+     "text": "Players must follow the instructions of administrators. Arguing with a decision in public chat is not allowed – use a complaint instead.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Account Sharing",
+     "text": "Your BREVO account is personal. Sharing, lending or logging into someone else's account is forbidden. The owner is responsible for everything done on the account.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "3 Days Ban",
+       "type": "ban"
+      },
+      {
+       "when": "Repeated",
+       "what": "14 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "AFK Farming",
+     "text": "Standing AFK to earn paydays, job salary or bonuses with macros, auto-clickers or weights on the screen is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning + Payday Removed",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "1-3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Insulting The Project",
+     "text": "Insulting BREVO, BREVO Studio, its staff or its community in game, Discord or social media is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "2 Hours Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Repeated",
+       "what": "3-7 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Scamming Outside RP",
+     "text": "Scamming with real money, promises of donate items, fake giveaways or account 'help' is forbidden. Scams inside a clear RP deal between characters are allowed.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rules For Submitting Complaints",
+   "rules": [
+    {
+     "title": "Correct Format",
+     "text": "A complaint must contain the exact name of the violator (Name_Surname), the rule that was broken and a clear description of what happened.",
+     "punish": [
+      {
+       "when": "Wrong Format",
+       "what": "Complaint Rejected",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Evidence Required",
+     "text": "Complaints need a screenshot or a video link. The proof must show the time, the violator's name and the violation itself.",
+     "punish": [
+      {
+       "when": "No Evidence",
+       "what": "Complaint Rejected",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Time Limit",
+     "text": "Complaints must be sent within 48 hours of the violation. Older complaints are not reviewed.",
+     "punish": [
+      {
+       "when": "Older Than 48 h",
+       "what": "Complaint Rejected",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "False Complaints",
+     "text": "Sending fake or edited evidence, or complaining about a player on purpose without a reason, is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "One Complaint Per Situation",
+     "text": "Do not send several complaints about the same situation. Duplicates are closed.",
+     "punish": [
+      {
+       "when": "Spam",
+       "what": "Complaint Rejected",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated Spam",
+       "what": "30 Minutes Mute",
+       "type": "mute"
+      }
+     ]
+    },
+    {
+     "title": "Respectful Language",
+     "text": "Complaints with insults or threats towards the violator or staff are rejected.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Complaint Rejected + Mute",
+       "type": "mute"
+      }
+     ]
+    },
+    {
+     "title": "Complaints About Staff",
+     "text": "Complaints about an administrator are sent to the head administration, not in public chat.",
+     "punish": [
+      {
+       "when": "Public Drama",
+       "what": "60 Minutes Mute",
+       "type": "mute"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Green Zone Rules",
+   "rules": [
+    {
+     "title": "No Violence",
+     "text": "Fighting, shooting, ramming or killing inside a green zone (hospital, spawn, government buildings, banks) is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Second Offense",
+       "what": "120 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Third Offense",
+       "what": "1 Day Ban",
+       "type": "ban"
+      },
+      {
+       "when": "Severe Cases",
+       "what": "3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Escaping Into a Green Zone",
+     "text": "Running into a green zone to avoid a fight, an arrest or a robbery is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Blocking Entrances",
+     "text": "Blocking doors, entrances or spawn points with vehicles or players is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Weapons Out",
+     "text": "Aiming or holding weapons in a green zone without a role-play reason is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Law Enforcement Exception",
+     "text": "Police officers on duty may arrest wanted players in a green zone, without using lethal force.",
+     "punish": [
+      {
+       "when": "Abuse By Officers",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Disturbing Players",
+     "text": "Spamming horns, music or shouting near spawn is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "30 Minutes Mute",
+       "type": "mute"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Roleplay (RP) Rules",
+   "rules": [
+    {
+     "title": "DM - Killing Without Reason",
+     "text": "Attacking or killing another player without a role-play reason (Deathmatch) is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Second Offense",
+       "what": "120 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Third Offense",
+       "what": "1-3 Days Ban",
+       "type": "ban"
+      },
+      {
+       "when": "Severe Cases",
+       "what": "7 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "DB - Drive By",
+     "text": "Killing or hitting players with a vehicle, or shooting from the driver seat, is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Car Ramming",
+     "text": "Ramming other vehicles on purpose without a role-play reason is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Powergaming",
+     "text": "Doing things that are impossible in real life or forcing actions on another player without giving them a chance to react is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Metagaming",
+     "text": "Using information from outside role-play (Discord, streams, OOC chat) in role-play is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Non-RP Behaviour",
+     "text": "Behaviour that breaks role-play (jumping around, trolling, ignoring a situation) is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Fear RP",
+     "text": "When your life is in danger (a gun is pointed at you) you must act like it and value your life.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "New Life Rule",
+     "text": "After death you forget the situation that led to it and may not return to take revenge.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Role-Play Names",
+     "text": "Characters must use a realistic name in the format Name_Surname. Names of celebrities or insulting names are forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Name Change / Kick",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Leaving During RP",
+     "text": "Quitting the game, going AFK or using /q to escape an arrest, robbery or fight is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "120 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Revenge Kill",
+     "text": "After a New Life you may not return to take revenge on the player who killed you in the same situation.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Mixing IC And OOC",
+     "text": "Out-of-character information (Discord, voice outside the game, streams) may not be used in character, and in-character conflicts may not be carried into OOC.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1-3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Fail RP Driving",
+     "text": "Driving supercars off-road, jumping mountains or ignoring heavy damage as if nothing happened breaks realism.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Cop Baiting",
+     "text": "Provoking police without a reason just to start a chase or shootout is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Combat Logging",
+     "text": "Leaving the game, going AFK or using /q to escape arrest, death or a robbery is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "120 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rules For Leaders And Deputies",
+   "rules": [
+    {
+     "title": "Online Activity",
+     "text": "Leaders must be online at least 2 hours a day and lead their organization.",
+     "punish": [
+      {
+       "when": "Inactivity",
+       "what": "Org Warning",
+       "type": "org"
+      },
+      {
+       "when": "3 Warnings",
+       "what": "Removed From Post",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Fair Ranks",
+     "text": "Ranks are given for activity and role-play, not for money or friendship.",
+     "punish": [
+      {
+       "when": "Selling Ranks",
+       "what": "Removed From Post",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Recruitment",
+     "text": "Recruitment is done in role-play through interviews. Recruiting a player from a hostile organization without RP is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "No Abuse Of Members",
+     "text": "Kicking members without a reason or taking their money is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Org Warning",
+       "type": "org"
+      },
+      {
+       "when": "Repeated",
+       "what": "Removed From Post",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Org Chat",
+     "text": "The organization radio is for role-play. Insults and spam are forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "30 Minutes Mute",
+       "type": "mute"
+      }
+     ]
+    },
+    {
+     "title": "Org Property",
+     "text": "Organization vehicles and weapons are for work only. Selling them is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Removed From Post + Wipe",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Deputies",
+     "text": "A leader may appoint up to two deputies who follow the same rules.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Reports To Staff",
+     "text": "Leaders send a weekly report about their organization to the curator.",
+     "punish": [
+      {
+       "when": "Missing Report",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "General Rules Of State Organizations",
+   "rules": [
+    {
+     "title": "Uniform On Duty",
+     "text": "Employees of state organizations wear the uniform while on duty.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Lawful Actions",
+     "text": "Police, army and medics follow the law and their charter. Abuse of power is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Org Warning",
+       "type": "org"
+      },
+      {
+       "when": "Repeated",
+       "what": "Fired + 60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "No Crime On Duty",
+     "text": "Employees on duty may not take part in crime, robberies or gang wars.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Fired From Org",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Arrest Procedure",
+     "text": "Arrests are made with role-play: warn, cuff, read the charges. Instant arrests are forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Use Of Vehicles",
+     "text": "Service vehicles are used only for duty and with sirens only in emergencies.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Verbal Warning",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Corruption",
+     "text": "Taking bribes is allowed only in role-play and only within the limits of the charter.",
+     "punish": [
+      {
+       "when": "Abuse",
+       "what": "Fired From Org",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Medics",
+     "text": "Medics must help every player regardless of their organization.",
+     "punish": [
+      {
+       "when": "Refusing Help",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Army Base",
+     "text": "Civilians may not enter the army base without permission; soldiers may detain them.",
+     "punish": [
+      {
+       "when": "Entering Without RP",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Traffic Stops",
+     "text": "Officers must use /siren or a megaphone and give the driver a clear chance to stop before using force.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "Removed From Faction",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Evidence And Bodycam",
+     "text": "Arrests for serious crimes must be backed by RP evidence. Planting evidence OOC is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Removed From Faction",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "EMS Neutrality",
+     "text": "Medics treat every player, including gang members, and may not take part in shootouts.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "Removed From Faction",
+       "type": "org"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Family And Gang Rules",
+   "rules": [
+    {
+     "title": "Gang Wars",
+     "text": "Gang wars only take place at the times and places set by the administration.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Territory",
+     "text": "Capturing territory needs at least 4 members online on each side.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Capture Cancelled",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Robberies",
+     "text": "Robberies need role-play and at least one officer online. Robbing new players (level 1-2) is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Kidnapping",
+     "text": "Kidnapping is allowed with role-play and must not last longer than 30 minutes.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Family Names",
+     "text": "Family names must not contain insults or the names of other projects.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Family Renamed",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Alliances",
+     "text": "Alliances between gangs must be registered with the administration.",
+     "punish": [
+      {
+       "when": "Hidden Alliance",
+       "what": "Org Warning",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Gang Colours",
+     "text": "Gang members must wear their gang colours during wars and captures so others can recognise them.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "Kicked From Capture",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Hostage Limits",
+     "text": "Hostages may be held for a maximum of 30 minutes and must not be killed if the demands are met.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chat, Voice & Communication",
+   "rules": [
+    {
+     "title": "Caps And Flood",
+     "text": "Writing in CAPS, spamming the same message or flooding /report, /ad or chats is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "30 Minutes Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Repeated",
+       "what": "2 Hours Mute",
+       "type": "mute"
+      }
+     ]
+    },
+    {
+     "title": "Voice Chat Abuse",
+     "text": "Screaming, playing music, soundboards or loud noise in voice chat is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Voice Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Insulting Family",
+     "text": "Insulting relatives of any player in any chat is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Religion, Caste And Politics",
+     "text": "Discussions that insult religion, caste, nationality or real-world politics are forbidden in every chat.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "3 Hours Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Repeated",
+       "what": "7 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "OOC In IC Chat",
+     "text": "Use /b for out-of-character talk. Normal chat is for your character only.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "30 Minutes Mute",
+       "type": "mute"
+      }
+     ]
+    },
+    {
+     "title": "Fake Advertisements",
+     "text": "Using /ad for jokes, insults or fake offers is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Mute",
+       "type": "mute"
+      },
+      {
+       "when": "Repeated",
+       "what": "Ad Ban 3 Days",
+       "type": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vehicles & Traffic",
+   "rules": [
+    {
+     "title": "Vehicle Theft From Spawn",
+     "text": "Stealing vehicles from spawns, hospitals and dealerships without RP is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Blocking Roads",
+     "text": "Parking on roads, inside tunnels or on bridges to block traffic is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Vehicle Respawned + Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "30 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Using Faction Vehicles",
+     "text": "Civilians may not use police, EMS or army vehicles unless they stole them in RP.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Aircraft Over The City",
+     "text": "Flying helicopters or planes lower than buildings inside the city, or landing on roads, is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "Licence Removed",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Vehicle Bugs",
+     "text": "Using vehicle bugs (flying, wall clipping, speed bugs) is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "120 Minutes Jail",
+       "type": "jail"
+      },
+      {
+       "when": "Repeated",
+       "what": "7 Days Ban",
+       "type": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Property, Business & Economy",
+   "rules": [
+    {
+     "title": "House And Business Ownership",
+     "text": "One account may own a maximum of 2 houses and 1 business. Property bought through other accounts will be removed.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Property Removed",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Market Manipulation",
+     "text": "Buying out goods to resell them at abnormal prices together with other players is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Warning",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "Items Removed + 3 Days Ban",
+       "type": "ban"
+      }
+     ]
+    },
+    {
+     "title": "Trade Scams With Bugs",
+     "text": "Using trade menu delays, disconnects or bugs to take items without paying is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Inactive Property",
+     "text": "Houses and businesses of players inactive for 30 days go back to the state.",
+     "punish": [
+      {
+       "when": "Inactivity",
+       "what": "Property Returned To State",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Casino Fair Play",
+     "text": "Using several accounts at the same casino table or arranging results with other players is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Winnings Removed + 7 Days Ban",
+       "type": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nicknames & Character",
+   "rules": [
+    {
+     "title": "Name Format",
+     "text": "Character names must be Name_Surname, realistic and maximum 24 characters.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Name Change Required",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Forbidden Names",
+     "text": "Names of real celebrities, politicians, staff members, offensive words or famous characters are forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Name Change + Kick",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Skin Abuse",
+     "text": "Using skins to look invisible, tiny or to hide inside objects is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Skin Removed",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "1 Day Ban",
+       "type": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Account & Security",
+   "rules": [
+    {
+     "title": "Protect Your Account",
+     "text": "Never share your password or Google account. Staff will NEVER ask for your password.",
+     "punish": [
+      {
+       "when": "Note",
+       "what": "Lost items from shared accounts are not restored",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Donate Refunds",
+     "text": "Chargebacks or fake payment disputes for donate purchases lead to a block of the account.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Permanent Ban",
+       "type": "perm"
+      }
+     ]
+    },
+    {
+     "title": "Selling Accounts",
+     "text": "Selling or buying BREVO accounts is forbidden and both accounts will be blocked.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Permanent Ban Both Accounts",
+       "type": "perm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Events & Competitions",
+   "rules": [
+    {
+     "title": "Event Interference",
+     "text": "Disturbing official BREVO events (races, quizzes, deathmatches) is forbidden.",
+     "punish": [
+      {
+       "when": "First Offense",
+       "what": "Kick From Event",
+       "type": "warn"
+      },
+      {
+       "when": "Repeated",
+       "what": "60 Minutes Jail",
+       "type": "jail"
+      }
+     ]
+    },
+    {
+     "title": "Teaming In Solo Events",
+     "text": "Teaming up in solo events or giving answers to friends is forbidden.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Prize Removed + Event Ban",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Prize Claims",
+     "text": "Prizes must be claimed within 48 hours by /report with a screenshot.",
+     "punish": [
+      {
+       "when": "Late Claim",
+       "what": "Prize Cancelled",
+       "type": "warn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Staff Conduct (Admins & Helpers)",
+   "rules": [
+    {
+     "title": "Fair Punishments",
+     "text": "Admins must punish according to these rules and keep proof (screenshot or video) for every ban.",
+     "punish": [
+      {
+       "when": "Violation",
+       "what": "Admin Level Lowered / Removed",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "No Abuse Of Commands",
+     "text": "Admins may not use commands (/veh, /money, /tp, /heal) for themselves or friends during RP.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Removed From Staff",
+       "type": "org"
+      }
+     ]
+    },
+    {
+     "title": "Red Reports",
+     "text": "Only verified admins can answer red reports. Every report must be answered within 24 hours.",
+     "punish": [
+      {
+       "when": "Ignored Reports",
+       "what": "Warning To Admin",
+       "type": "warn"
+      }
+     ]
+    },
+    {
+     "title": "Confidentiality",
+     "text": "Admins may not share player data, IPs or logs outside the staff team.",
+     "punish": [
+      {
+       "when": "Any Offense",
+       "what": "Removed From Staff + Ban",
+       "type": "perm"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

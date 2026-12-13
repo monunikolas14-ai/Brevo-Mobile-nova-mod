@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BREVO: HUD logo = purple "E" mark (same shape as endless_logo_mark) with the server number badge -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="27dp"
+    android:width="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="27">
+
+    <group android:scaleX="0.2708" android:scaleY="0.2708">
+        <path android:fillType="evenOdd" android:pathData="M48,4A44,44 0,1 1,47.99,4zM48,15A33,33 0,1 0,48.01,15z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="10" android:startY="4" android:endX="80" android:endY="92"
+                    android:startColor="#FFB57BFF" android:endColor="#FF6D28D9" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M30,28h10l16,26V28h10v40H56L40,42v26H30z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="34" android:startY="30" android:endX="84" android:endY="66"
+                    android:startColor="#FFC9A0FF" android:endColor="#FF8B5CF6" />
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- server number badge -->
+    <path
+        android:fillColor="#FF2A1252"
+        android:strokeColor="#FFA78BFA"
+        android:strokeWidth="0.5"
+        android:pathData="M19.5,23.5m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M20.558,24.505V25H18.648V24.505H19.358V22.76C19.328,22.8 19.282,22.842 19.218,22.885C19.155,22.928 19.083,22.97 19.003,23.01C18.927,23.047 18.848,23.077 18.768,23.1C18.688,23.123 18.615,23.135 18.548,23.135V22.62C18.615,22.62 18.692,22.6 18.778,22.56C18.865,22.52 18.95,22.473 19.033,22.42C19.12,22.363 19.193,22.31 19.253,22.26C19.313,22.207 19.348,22.168 19.358,22.145H19.923V24.505H20.558Z"/>
+</vector>

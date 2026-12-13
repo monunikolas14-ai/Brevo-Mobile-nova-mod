@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ENDLESS: Brevo Mobile RP chat (boxed messages, input bar with chat modes) -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="@layout/hud"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/chat_box"
+        android:layout_width="@dimen/_300sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_150sdp"
+        android:layout_marginTop="@dimen/_3sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.enrp.game.gui.util.FadingEdgeLayout
+            android:id="@+id/chat_fade_box"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_92sdp"
+            android:minHeight="@dimen/_85sdp"
+            app:fel_edge="top"
+            app:fel_size_top="24dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.factor.bouncy.BouncyRecyclerView
+                android:id="@+id/chat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                app:recyclerview_fling_animation_size="0.1"
+                app:recyclerview_overscroll_animation_size="0.1"
+                app:stackFromEnd="true" />
+
+        </com.enrp.game.gui.util.FadingEdgeLayout>
+
+        <!-- small chat button: opens the input + keyboard -->
+        <ImageView
+            android:id="@+id/chat_open_button"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_5sdp"
+            android:src="@drawable/grx_ic_chat"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/chat_fade_box" />
+
+        <!-- input bar (Grand style) -->
+        <LinearLayout
+            android:id="@+id/chat_input_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_22sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/chat_fade_box">
+
+            <ImageView
+                android:id="@+id/chat_style_button"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:background="@drawable/grx_glass_circle"
+                android:padding="@dimen/_5sdp"
+                android:src="@drawable/grx_ic_chat" />
+
+            <TextView
+                android:id="@+id/chat_mode_button"
+                android:layout_width="@dimen/_52sdp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:background="@drawable/grx_glass_rect"
+                android:fontFamily="@font/montserrat_semibold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="RP  ▲"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_8sdp" />
+
+            <TextView
+                android:id="@+id/chat_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_weight="1"
+                android:background="@drawable/grx_glass_rect"
+                android:ellipsize="start"
+                android:fontFamily="@font/montserrat_semibold"
+                android:gravity="center_vertical"
+                android:hint="TAP TO ENTER"
+                android:includeFontPadding="false"
+                android:paddingStart="@dimen/_7sdp"
+                android:paddingEnd="@dimen/_7sdp"
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textColorHint="#80FFFFFF"
+                android:textSize="@dimen/_8sdp" />
+
+            <ImageView
+                android:id="@+id/chat_send_button"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:background="@drawable/grx_glass_rect"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/grx_ic_send" />
+
+            <ImageView
+                android:id="@+id/chat_history_up"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:background="@drawable/grx_glass_rect"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/grx_ic_up" />
+
+            <ImageView
+                android:id="@+id/chat_history_down"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:background="@drawable/grx_glass_rect"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/grx_ic_down" />
+        </LinearLayout>
+
+        <!-- chat modes: RP / NRP / Faction / Department / Family / Action / Event / Attempt / Scream / Megaphone -->
+        <LinearLayout
+            android:id="@+id/chat_mode_grid"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/chat_input_bar">
+
+            <LinearLayout
+                android:id="@+id/chat_mode_row_1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_22sdp"
+                android:background="@drawable/grx_glass_rect"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/chat_mode_row_2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:background="@drawable/grx_glass_rect"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <!-- ENDLESS: command suggestions, shown while typing "/..." -->
+        <HorizontalScrollView
+            android:id="@+id/chat_cmd_suggest"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/chat_input_bar">
+
+            <LinearLayout
+                android:id="@+id/chat_cmd_suggest_row"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</merge>

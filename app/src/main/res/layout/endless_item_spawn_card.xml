@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one spawn point card: outline frame behind, tilted picture, lock when unavailable, label bottom-left -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingStart="@dimen/_4sdp"
+    android:paddingEnd="@dimen/_4sdp">
+
+    <FrameLayout
+        android:id="@+id/card_tilt"
+        android:layout_width="@dimen/_96sdp"
+        android:layout_height="@dimen/_140sdp"
+        android:layout_gravity="center_horizontal"
+        android:clipChildren="false">
+
+        <View
+            android:id="@+id/card_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:layout_marginEnd="-6dp"
+            android:background="@drawable/endless_spawn_card_frame"/>
+
+        <ImageView
+            android:id="@+id/card_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/endless_spawn_card_shape"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"/>
+
+        <ImageView
+            android:id="@+id/card_lock"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_gravity="center"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/endless_ic_lock"
+            android:visibility="gone"/>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/card_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="-2dp"
+        android:layout_marginTop="@dimen/_112sdp"
+        android:fontFamily="@font/pt_root_ui_light"
+        android:includeFontPadding="false"
+        android:lineSpacingMultiplier="0.95"
+        android:shadowColor="#AA000000"
+        android:shadowRadius="4"
+        android:textAllCaps="true"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/_12sdp"/>
+</FrameLayout>

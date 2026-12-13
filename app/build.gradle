@@ -1,0 +1,258 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// ENDLESS: one permanent signing key for every build (see keystore.properties in the project root).
+// Before, release used the PC's debug key, which changes per PC / Android Studio install
+// -> "App not installed: package conflicts with an existing package".
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// ENDLESS: versionCode grows with every build (minutes since 2025-12-31), so a new APK
+// always installs over the old one (Android refuses to install a lower versionCode).
+def autoVersionCode = (int) (System.currentTimeMillis().intdiv(60000L) - 29435040L + 2000L)
+
+// ENDLESS: FAST builds. By default only arm64-v8a is built (one ABI = ~half the native compile time) -
+// that is all a modern phone needs for testing. For a Google Play release that also needs 32-bit, build with:
+//   gradlew assembleVer_releaseRelease -PallAbi
+def allAbi = project.hasProperty('allAbi')
+
+// ENDLESS: API address (not secret) comes from endless.properties in the project root.
+// Debug-only direct MySQL settings (secret) come from endless-db.properties, which is NOT committed and is
+// NEVER compiled into a release APK. See ENDLESS_API_MIGRATION.md.
+def endlessProps = new Properties()
+def endlessPropsFile = rootProject.file("endless.properties")
+if (endlessPropsFile.exists()) endlessPropsFile.withInputStream { endlessProps.load(it) }
+def endlessApiUrl = (project.findProperty('endlessApiUrl') ?: endlessProps['apiUrl'] ?: '').toString().trim()
+def endlessInfiniaUrl = (project.findProperty('endlessInfiniaUrl') ?: endlessProps['infiniaUrl'] ?: '').toString().trim()
+if (endlessInfiniaUrl.isEmpty() && !endlessApiUrl.isEmpty()) endlessInfiniaUrl = endlessApiUrl.replaceAll('/+$', '') + '/infinia'
+
+def dbProps = new Properties()
+def dbPropsFile = rootProject.file("endless-db.properties")
+if (dbPropsFile.exists()) dbPropsFile.withInputStream { dbProps.load(it) }
+def debugDirectDb = dbPropsFile.exists() && (dbProps['enabled'] ?: 'false').toString().trim() == 'true'
+// quotes / backslashes in a password must not break the generated BuildConfig.java
+def javaStr = { v -> '"' + (v ?: '').toString().replace('\\', '\\\\').replace('"', '\\"') + '"' }
+
+android {
+    flavorDimensions 'version'
+    productFlavors {
+        ver_release {
+            dimension "version"
+            versionNameSuffix ""
+            manifestPlaceholders = [appName:"BREVO MOBILE RP"]
+            firebaseCrashlytics {
+                nativeSymbolUploadEnabled true
+            }
+
+            externalNativeBuild {
+                cmake {
+                    cppFlags '-fvisibility=hidden'
+                }
+            }
+        }
+        ver_test {
+            dimension "version"
+            versionNameSuffix "-beta"
+            manifestPlaceholders = [appName:"BREVO MOBILE RP"]
+
+            firebaseCrashlytics {
+                nativeSymbolUploadEnabled false
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    compileSdk 36
+    defaultConfig {
+        minSdkVersion 26
+        targetSdkVersion 36
+
+        namespace 'com.enrp.game'
+        applicationId "com.brevo.mobile.rp"
+        versionName "0.1." + autoVersionCode
+        versionCode autoVersionCode
+
+        multiDexEnabled = true
+
+        buildConfigField "String", "ENDLESS_API_URL", javaStr(endlessApiUrl)
+        buildConfigField "String", "ENDLESS_INFINIA_URL", javaStr(endlessInfiniaUrl)
+
+        lintOptions {
+            checkReleaseBuilds false
+            abortOnError false
+        }
+
+        ndk {
+            // ENDLESS: one ABI by default (fast). Pass -PallAbi for the 32-bit + 64-bit Play release.
+            if (allAbi) {
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
+            } else {
+                abiFilters 'arm64-v8a'
+            }
+        }
+    }
+
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            excludes += ['META-INF/*']
+            pickFirsts += ['**/libbass.so']
+            // ENDLESS: extract the .so files to /data/app/.../lib/ at install instead of mapping them
+            // straight out of base.apk. Crash report 2026-11-14 (Redmi 13C 5G / MT6835, MIUI 14):
+            // SIGILL at libSCAnd.so+0x117158 on every start. The instruction there is a plain `b`
+            // (valid on every arm64 CPU), so the code page the phone mapped from inside the APK did not
+            // hold the real bytes. Loading from an extracted file avoids the in-APK mapping path.
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += ['META-INF/*']
+        }
+    }
+
+    ndkVersion '28.0.13004108'
+
+    androidResources {
+        noCompress 'mp3', 'ogg', 'wav'
+    }
+    signingConfigs {
+        endless {
+            if (keystorePropsFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig keystorePropsFile.exists() ? signingConfigs.endless : signingConfigs.debug
+            // ENDLESS: a release APK never talks to MySQL and never contains a database login
+            buildConfigField "boolean", "ENDLESS_DIRECT_DB", "false"
+            buildConfigField "String", "ENDLESS_DB_HOST", '""'
+            buildConfigField "int", "ENDLESS_DB_PORT", "0"
+            buildConfigField "String", "ENDLESS_DB_NAME", '""'
+            buildConfigField "String", "ENDLESS_DB_USER", '""'
+            buildConfigField "String", "ENDLESS_DB_PASS", '""'
+            debuggable false
+            jniDebuggable false
+            minifyEnabled false
+        }
+        debug {
+            // same key as release: a debug APK can also be installed over a release APK and back
+            signingConfig keystorePropsFile.exists() ? signingConfigs.endless : signingConfigs.debug
+            // ENDLESS: optional direct-MySQL test mode, ONLY for debug builds and ONLY if endless-db.properties says so
+            buildConfigField "boolean", "ENDLESS_DIRECT_DB", debugDirectDb ? "true" : "false"
+            buildConfigField "String", "ENDLESS_DB_HOST", javaStr(debugDirectDb ? dbProps['host'] : '')
+            buildConfigField "int", "ENDLESS_DB_PORT", (debugDirectDb ? (dbProps['port'] ?: '3306') : '0').toString().trim()
+            buildConfigField "String", "ENDLESS_DB_NAME", javaStr(debugDirectDb ? dbProps['name'] : '')
+            buildConfigField "String", "ENDLESS_DB_USER", javaStr(debugDirectDb ? dbProps['user'] : '')
+            buildConfigField "String", "ENDLESS_DB_PASS", javaStr(debugDirectDb ? dbProps['password'] : '')
+            externalNativeBuild {
+                cmake {
+                    cppFlags '-g'
+                }
+            }
+
+            debuggable true
+            minifyEnabled false
+            jniDebuggable false
+            renderscriptDebuggable false
+        }
+    }
+    viewBinding {
+        enabled = true
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            def buildType = variant.buildType.name
+            outputFileName = "BrevoMobileRP-${buildType}.apk"
+        }
+        // ENDLESS: refuse to build a release APK that has no real HTTPS API address (it could not log anyone in)
+        if (variant.buildType.name == 'release') {
+            variant.preBuildProvider.configure {
+                doFirst {
+                    if (false) {   // NOVA: no web API needed
+                        throw new GradleException("ENDLESS: set apiUrl=https://... in endless.properties (your endless-api address) " +
+                            "before building a release. Current value: '" + endlessApiUrl + "'")
+                    }
+                }
+            }
+        }
+    }
+
+    buildFeatures {
+        prefab true
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation 'com.bytedance.android:shadowhook:1.0.10'
+    implementation 'com.airbnb.android:lottie:6.4.0'
+    implementation 'com.github.rommansabbir:AnimationX:2.0'
+    implementation 'nl.dionsegijn:konfetti-xml:2.0.2'
+
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation group: 'org.ini4j', name: 'ini4j', version: '0.5.4'
+    implementation "com.github.skydoves:progressview:1.1.3"
+    implementation 'com.github.Triggertrap:SeekArc:v1.1'
+    implementation 'com.akexorcist:round-corner-progress-bar:2.1.2'
+    implementation 'com.makeramen:roundedimageview:2.3.0'
+    implementation 'com.github.bumptech.glide:glide:4.15.1'
+    implementation 'androidx.constraintlayout:constraintlayout-core:1.1.1'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.13.0'
+
+    implementation platform('com.google.firebase:firebase-bom:34.3.0')
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-crashlytics-ndk'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-messaging'
+
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    // ENDLESS: MySQL driver only for the optional DEBUG direct-DB test mode (endless-db.properties).
+    // Release APKs do not contain it: they use the HTTPS API (server/endless-api). 5.1.49 = Android-compatible driver.
+    debugImplementation 'mysql:mysql-connector-java:5.1.49'
+    implementation 'com.github.valkriaine:Bouncy:2.3'
+
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7' // repeatOnLifecycle (LoadGameActivity)
+    // ENDLESS: coroutines were only pulled in transitively by lifecycle-runtime-ktx; declared explicitly now
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.0'
+    implementation "com.github.skydoves:colorpickerview:2.3.0"
+    apply plugin: 'com.google.gms.google-services'
+
+    implementation 'com.tuyenmonkey:mkloader:1.4.0'
+
+    implementation 'com.github.Dimezis:BlurView:version-2.0.5'
+}

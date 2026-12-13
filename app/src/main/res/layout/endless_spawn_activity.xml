@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E0620">
+
+    <FrameLayout
+        android:id="@+id/bg_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#8C2A1050"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- top bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:background="#59140A26"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_24sdp"
+            android:paddingEnd="@dimen/_24sdp">
+            <ImageButton
+                android:id="@+id/spawn_back"
+                android:layout_width="@dimen/_26sdp"
+                android:layout_height="@dimen/_26sdp"
+                android:background="@drawable/endless_circle_outline"
+                android:contentDescription="Back"
+                android:padding="@dimen/_5sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/endless_ic_back"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:layout_weight="1"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="SPAWN POINT"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_15sdp"/>
+            <TextView
+                android:id="@+id/spawn_rules"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/montserrat_medium"
+                android:padding="@dimen/_4sdp"
+                android:text="SERVER RULES"
+                android:textColor="#F6C928"
+                android:textSize="@dimen/_12sdp"/>
+            <ImageView
+                android:layout_width="@dimen/_14sdp"
+                android:layout_height="@dimen/_14sdp"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/endless_ic_coin"/>
+            <TextView
+                android:id="@+id/spawn_coins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_14sdp"/>
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false">
+
+            <LinearLayout
+                android:id="@+id/spawn_cards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_30sdp"
+                android:paddingEnd="@dimen/_30sdp"
+                android:paddingBottom="@dimen/_10sdp"/>
+
+            <TextView
+                android:id="@+id/spawn_notice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="@dimen/_14sdp"
+                android:fontFamily="@font/montserrat_medium"
+                android:textColor="#E9D5FF"
+                android:textSize="@dimen/_10sdp"
+                android:visibility="gone"/>
+
+            <ProgressBar
+                android:id="@+id/spawn_progress"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="center"
+                android:indeterminateTint="#E9D5FF"
+                android:visibility="gone"/>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ENDLESS spawn screen: the real game camera stays visible behind, darkened towards the bottom -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#B3070509" android:centerColor="#80070509" android:endColor="#F2070509"/>
+</shape>

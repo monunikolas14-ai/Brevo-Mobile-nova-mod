@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ENDLESS: in-game load screen (CityRazX style).
+  One still nature picture, white ENDLESS mark in the middle, "Loading the map…" then
+  "Connecting to the server…" (Samp.hideLoadingScreen), welcome line underneath.
+  No animated LiveImageView here any more: the map loads on the same GPU, a still image keeps the load faster.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/game_load_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0A0E"
+    android:clickable="true">
+
+    <ImageView
+        android:id="@+id/game_load_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/launcher_home_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <!-- darkens the picture so the white text is always readable -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#73000000"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <ImageView
+        android:id="@+id/game_load_logo"
+        android:layout_width="@dimen/_52sdp"
+        android:layout_height="@dimen/_52sdp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/endless_logo_mark"
+        app:layout_constraintBottom_toTopOf="@id/game_status"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"/>
+
+    <TextView
+        android:id="@+id/game_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:fontFamily="@font/montserrat_bold"
+        android:shadowColor="#99000000"
+        android:shadowRadius="10"
+        android:text="Loading the map…"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/_14sdp"
+        app:layout_constraintBottom_toTopOf="@id/game_status_sub"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/game_load_logo"/>
+
+    <TextView
+        android:id="@+id/game_status_sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:fontFamily="@font/montserrat_medium"
+        android:shadowColor="#99000000"
+        android:shadowRadius="8"
+        android:text="Welcome to BREVO MOBILE RP"
+        android:textColor="#D9FFFFFF"
+        android:textSize="@dimen/_8sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/game_status"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

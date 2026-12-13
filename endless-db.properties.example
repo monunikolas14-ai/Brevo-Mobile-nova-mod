@@ -1,0 +1,9 @@
+# OPTIONAL – DEBUG BUILDS ONLY. Copy to endless-db.properties (git-ignored) to let a *debug* APK talk to MySQL
+# directly, like the old launcher did. Release APKs ignore this file completely and never contain these values.
+# Use a throw-away test database user, never the production password.
+enabled=false
+host=127.0.0.1
+port=3306
+name=crmp
+user=crmp_test
+password=

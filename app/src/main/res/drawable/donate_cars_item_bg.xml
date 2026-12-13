@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="248dp"
+    android:width="378dp"
+    android:viewportWidth="378"
+    android:viewportHeight="248">
+    <path
+        android:fillColor="@drawable/_donate_cars_item_bg__0_res_0x7f080009"
+        android:pathData="M377,10L377,238C377,242.97 372.97,247 368,247L10,247C5.03,247 1,242.97 1,238L1,10C1,5.03 5.03,1 10,1L368,1C372.97,1 377,5.03 377,10Z"
+        android:strokeColor="@drawable/_donate_cars_item_bg__1_res_0x7f08000a"
+        android:strokeWidth="2"/>
+</vector>

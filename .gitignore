@@ -1,0 +1,18 @@
+# build output
+.gradle/
+build/
+app/build/
+app/.cxx/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+.DS_Store
+
+# SECRETS – never commit
+endless-db.properties
+keystore.properties
+*.jks
+server/endless-api/.env
+server/endless-api/node_modules/

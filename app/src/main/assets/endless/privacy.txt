@@ -1,0 +1,34 @@
+BREVO MOBILE RP – PRIVACY POLICY
+Last updated: November 2026
+
+This policy explains what information BREVO MOBILE RP ("we", "the game") collects, why, and how you can control it.
+
+1. Information we collect
+• Account: your e-mail address and your password. The password is stored only as a secure hash; we never see or store it in plain text.
+• Game data: your characters (name, gender, appearance) and your in-game progress, such as level, money, items and statistics.
+• Connection data: the IP address of your device. It is used to connect you to the game server and to sign you in automatically when you press PLAY. The sign-in window is kept for 3 minutes. The game server may also keep IP addresses in its logs to protect against cheating and abuse.
+• Infinia (in-game social app): your profile (name, bio, profile photo), the photos you post (taken inside the game), captions, comments, likes, follows, stories (shown for 24 hours) and direct messages. Posts, profiles and comments can be seen by other players; direct messages only by you and the other player. Reported content and messages may be reviewed by administrators.
+• Crash reports: if the app crashes, technical information (device model, Android version, app version and the error) is sent to Google Firebase Crashlytics so we can fix the problem.
+
+2. How we use it
+We use this information only to run the game: to create and secure your account, save your progress, connect you to the server, prevent cheating and abuse, and fix errors. We do not sell your data and we do not use it for advertising.
+
+3. Who processes it
+Your data is stored on our database server and processed by the services that run the game: Cloudflare (sign-in service), our server hosting provider and Google Firebase (crash reports). They process it only on our behalf.
+
+4. How long we keep it
+Account, game and Infinia data are kept while your account exists. You can delete your own posts, comments and stories at any time. Crash reports are kept for up to 90 days.
+
+5. Your rights and account deletion
+You can ask us to delete your account and all related data at any time. Send the request from the e-mail address you registered with to the support e-mail shown on our Google Play page. We will delete the data within 30 days.
+
+6. Children
+The game is not intended for children under 13. We do not knowingly collect data from children under 13. If you believe a child has created an account, contact us and we will delete it.
+
+7. Security
+Connections between the app and our services are encrypted (HTTPS). Passwords are stored as salted hashes.
+
+8. Changes
+If we change this policy, the new version will be shown in the app with a new date.
+
+Contact: use the support e-mail shown on our Google Play page.

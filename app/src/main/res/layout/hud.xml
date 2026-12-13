@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ENDLESS: Brevo Mobile RP style HUD (glass buttons) -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_hud"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="visible">
+
+    <!-- ===== left column: menu / inventory / shop / gps / tasks ===== -->
+    <LinearLayout
+        android:id="@+id/hud_left_column"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/hud_button_menu"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/grx_ic_menu" />
+
+        <ImageView
+            android:id="@+id/hud_button_inv"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_backpack" />
+
+        <ImageView
+            android:id="@+id/hud_button_shop"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_bag" />
+
+        <ImageView
+            android:id="@+id/hud_button_star"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_star" />
+
+        <ImageView
+            android:id="@+id/hud_button_help"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_green"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_tasks" />
+    </LinearLayout>
+
+    <!-- ===== radar with health / armour ring ===== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/radar_layout"
+        android:layout_width="@dimen/_74sdp"
+        android:layout_height="@dimen/_74sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        app:layout_constraintStart_toEndOf="@+id/hud_left_column"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.enrp.game.gui.util.RingView
+            android:id="@+id/radar_ring_health"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.enrp.game.gui.util.RingView
+            android:id="@+id/radar_ring_armour"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/star_1"
+            android:layout_width="@dimen/_8sdp"
+            android:layout_height="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_2sdp"
+            android:src="@drawable/ic_starnew_off"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/star_2"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageView
+            android:id="@+id/star_2"
+            android:layout_width="@dimen/_8sdp"
+            android:layout_height="@dimen/_8sdp"
+            android:src="@drawable/ic_starnew_off"
+            app:layout_constraintBottom_toBottomOf="@+id/star_1"
+            app:layout_constraintEnd_toStartOf="@+id/star_3"
+            app:layout_constraintStart_toEndOf="@+id/star_1" />
+
+        <ImageView
+            android:id="@+id/star_3"
+            android:layout_width="@dimen/_8sdp"
+            android:layout_height="@dimen/_8sdp"
+            android:src="@drawable/ic_starnew_off"
+            app:layout_constraintBottom_toBottomOf="@+id/star_1"
+            app:layout_constraintEnd_toStartOf="@+id/star_4"
+            app:layout_constraintStart_toEndOf="@+id/star_2" />
+
+        <ImageView
+            android:id="@+id/star_4"
+            android:layout_width="@dimen/_8sdp"
+            android:layout_height="@dimen/_8sdp"
+            android:src="@drawable/ic_starnew_off"
+            app:layout_constraintBottom_toBottomOf="@+id/star_1"
+            app:layout_constraintEnd_toStartOf="@+id/star_5"
+            app:layout_constraintStart_toEndOf="@+id/star_3" />
+
+        <ImageView
+            android:id="@+id/star_5"
+            android:layout_width="@dimen/_8sdp"
+            android:layout_height="@dimen/_8sdp"
+            android:src="@drawable/ic_starnew_off"
+            app:layout_constraintBottom_toBottomOf="@+id/star_1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/star_4" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- native radar is drawn into this rect (must stay a direct child of main_hud) -->
+    <ImageView
+        android:id="@+id/radar_zone"
+        android:layout_width="@dimen/_70sdp"
+        android:layout_height="@dimen/_70sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/radar_layout"
+        app:layout_constraintEnd_toEndOf="@+id/radar_layout"
+        app:layout_constraintStart_toStartOf="@+id/radar_layout"
+        app:layout_constraintTop_toTopOf="@+id/radar_layout" />
+
+    <!-- ===== money + weapon ===== -->
+    <LinearLayout
+        android:id="@+id/hud_money_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_18sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="@drawable/grx_glass_pill"
+        android:gravity="center_vertical"
+        android:minWidth="@dimen/_70sdp"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_9sdp"
+        app:layout_constraintStart_toStartOf="@+id/radar_layout"
+        app:layout_constraintTop_toBottomOf="@+id/radar_layout">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_bold"
+            android:includeFontPadding="false"
+            android:text="₹"
+            android:textColor="#FF7CE38B"
+            android:textSize="@dimen/_9sdp" />
+
+        <TextView
+            android:id="@+id/hud_money"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:fontFamily="@font/montserrat_semibold"
+            android:includeFontPadding="false"
+            android:text="0"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_9sdp" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/select_weapon"
+        android:layout_width="@dimen/_26sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginStart="@dimen/_4sdp"
+        android:background="@drawable/grx_glass_rect"
+        app:layout_constraintBottom_toBottomOf="@+id/radar_layout"
+        app:layout_constraintStart_toEndOf="@+id/radar_layout">
+
+        <ImageView
+            android:id="@+id/weapon_button"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:src="@drawable/grx_ic_fist"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/hud_ammo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/montserrat_semibold"
+        android:shadowColor="@color/black"
+        android:shadowRadius="2"
+        android:text="0/0"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_6sdp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@+id/select_weapon"
+        app:layout_constraintStart_toStartOf="@+id/select_weapon"
+        app:layout_constraintTop_toBottomOf="@+id/select_weapon" />
+
+    <!-- ===== health / armour / hunger ===== -->
+    <LinearLayout
+        android:id="@+id/hud_stats_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="@drawable/grx_glass_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_7sdp"
+        android:paddingEnd="@dimen/_7sdp"
+        app:layout_constraintStart_toStartOf="@+id/hud_money_layout"
+        app:layout_constraintTop_toBottomOf="@+id/hud_money_layout">
+
+        <View android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:background="@drawable/grx_dot_red" />
+        <TextView
+            android:id="@+id/health_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:fontFamily="@font/montserrat_semibold"
+            android:includeFontPadding="false"
+            android:text="100"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_7sdp" />
+
+        <View android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:layout_marginStart="@dimen/_7sdp" android:background="@drawable/grx_dot_blue" />
+        <TextView
+            android:id="@+id/armour_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:fontFamily="@font/montserrat_semibold"
+            android:includeFontPadding="false"
+            android:text="0"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_7sdp" />
+
+        <View android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:layout_marginStart="@dimen/_7sdp" android:background="@drawable/grx_dot_orange" />
+        <TextView
+            android:id="@+id/eat_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:fontFamily="@font/montserrat_semibold"
+            android:includeFontPadding="false"
+            android:text="100"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_7sdp" />
+    </LinearLayout>
+
+    <!-- ===== server logo / ID / name / date (bottom left) ===== -->
+    <LinearLayout
+        android:id="@+id/hud_logo_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/hud_logo_img"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:src="@drawable/hud_logo" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/hud_logo_id"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/grx_id_pill"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:includeFontPadding="false"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingTop="@dimen/_1sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:paddingBottom="@dimen/_1sdp"
+                    android:text="ID: 0"
+                    android:textColor="#FF8A8F99"
+                    android:textSize="@dimen/_7sdp" />
+
+                <TextView
+                    android:id="@+id/hud_logo_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:includeFontPadding="false"
+                    android:shadowColor="@color/black"
+                    android:shadowRadius="3"
+                    android:text="NAME"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_8sdp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hud_logo_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/montserrat_semibold"
+                android:includeFontPadding="false"
+                android:shadowColor="@color/black"
+                android:shadowRadius="3"
+                android:text="02.11 15:16"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_7sdp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ===== ENDLESS: floating glass joystick (on foot). Invisible touch zone in the lower left corner:
+         the stick appears under the finger and hides again when released. Hidden in a vehicle. ===== -->
+    <com.enrp.game.gui.util.GlassJoystick
+        android:id="@+id/hud_joystick"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.38"
+        app:layout_constraintHeight_percent="0.55" />
+
+    <!-- ===== ENDLESS: steering arrows (driver only, replace the joystick in a vehicle) ===== -->
+    <LinearLayout
+        android:id="@+id/hud_steer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_18sdp"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/hud_steer_left"
+            android:layout_width="@dimen/_58sdp"
+            android:layout_height="@dimen/_58sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_14sdp"
+            android:src="@drawable/eui_left" />
+
+        <ImageView
+            android:id="@+id/hud_steer_right"
+            android:layout_width="@dimen/_58sdp"
+            android:layout_height="@dimen/_58sdp"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_14sdp"
+            android:src="@drawable/eui_right" />
+    </LinearLayout>
+
+    <!-- ===== ENDLESS: ALT button (on foot = KEY_WALK, in a vehicle = KEY_FIRE, like LALT on PC) ===== -->
+    <TextView
+        android:id="@+id/hud_button_alt"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/grx_glass_rect"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="ALT"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11sdp"
+        app:layout_constraintEnd_toEndOf="@+id/hud_left_column"
+        app:layout_constraintStart_toStartOf="@+id/hud_left_column"
+        app:layout_constraintTop_toBottomOf="@+id/hud_left_column" />
+
+    <!-- ===== ENDLESS: quick actions (top right): phone, emotes, siren (driver only) ===== -->
+    <LinearLayout
+        android:id="@+id/hud_quick_row"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/hud_button_siren"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_siren"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/hud_button_anim"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_anim" />
+        <ImageView
+            android:id="@+id/hud_button_phone"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:background="@drawable/grx_glass_circle"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/grx_ic_phone" />
+    </LinearLayout>
+
+    <include layout="@layout/chat" />
+    <include layout="@layout/salary_skill" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
